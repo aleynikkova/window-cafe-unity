@@ -22,6 +22,15 @@ namespace WindowCafe
                 ? "Все заказы готовы!"
                 : "Выбери гостя, чтобы принять заказ";
 
+            if (served == orders.Length)
+            {
+                var next = new Button(CafeShift.NewShift) { text = "Начать новую смену" };
+                next.AddToClassList("ticket-button");
+                next.AddToClassList("complete");
+                next.AddToClassList("new-shift");
+                screen.Add(next);
+            }
+
             VisualElement cards = screen.Q("cards");
             VisualElement guests = screen.Q("guests");
 

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1001}
   - component: {fileID: 1002}
+  - component: {fileID: 1003}
   m_Layer: 0
   m_Name: StationScreen
   m_TagString: Untagged
@@ -45,6 +46,18 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   sampleOrder: {fileID: 11400000, guid: 1cf0fb40a1df557f96f0c68cd2eaff3d, type: 2}
+--- !u!114 &1003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e9bf44760c445c181f90c14268993ac, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1 &2000
 GameObject:
   m_ObjectHideFlags: 0

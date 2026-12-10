@@ -192,3 +192,19 @@
 .back:focus {
     background-color: #ead9b5;
 }
+
+.work-head, .work-foot {
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff1d9;
+    padding: 14px 24px;
+    border-radius: 12px;
+}
+.work-head { top: 20px; }
+.work-foot { bottom: 20px; min-height: 82px; }
+.work-title { font-size: 32px; -unity-font-style: bold; }
+.new-shift { position: absolute; right: 34px; top: 80px; }

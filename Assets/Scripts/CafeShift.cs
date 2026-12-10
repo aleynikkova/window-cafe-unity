@@ -7,7 +7,7 @@ namespace WindowCafe
     public static class CafeShift
     {
         private const string CafeScene = "Assets/Scenes/Cafe.unity";
-        private static readonly HashSet<OrderDefinition> Served = new();
+        private static readonly HashSet<string> Served = new();
 
         public static OrderDefinition ActiveOrder { get; private set; }
 
@@ -16,9 +16,17 @@ namespace WindowCafe
         {
             ActiveOrder = null;
             Served.Clear();
+            ShiftSave.Read(Served);
         }
 
-        public static bool IsServed(OrderDefinition order) => Served.Contains(order);
+        public static bool IsServed(OrderDefinition order) => Served.Contains(order.name);
+
+        public static void NewShift()
+        {
+            Served.Clear();
+            ShiftSave.Write(Served);
+            SceneManager.LoadScene(CafeScene);
+        }
 
         public static void StartOrder(OrderDefinition order)
         {
@@ -38,7 +46,10 @@ namespace WindowCafe
         public static void ReturnToCafe(bool completed)
         {
             if (completed && ActiveOrder != null)
-                Served.Add(ActiveOrder);
+            {
+                Served.Add(ActiveOrder.name);
+                ShiftSave.Write(Served);
+            }
 
             ActiveOrder = null;
             SceneManager.LoadScene(CafeScene);
