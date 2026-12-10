@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Cafe.uss" />
+    <ui:VisualElement name="screen" class="screen cafe">
+        <ui:VisualElement name="art" class="art" picking-mode="Ignore" />
+        <ui:VisualElement class="masthead">
+            <ui:Label text="Кафе у окна" class="cafe-title" />
+            <ui:Label name="prompt" class="prompt" />
+        </ui:VisualElement>
+        <ui:Label name="shift-count" class="shift-count" />
+        <ui:VisualElement name="guests" class="guests" />
+        <ui:VisualElement name="cards" class="cards" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Cafe.uss" />
+    <ui:VisualElement name="screen" class="screen station">
+        <ui:VisualElement class="ticket">
+            <ui:Label name="station-category" class="station-category" />
+            <ui:Label name="station-name" class="station-title" />
+            <ui:Label name="station-order" class="station-order" />
+            <ui:Label text="Здесь появится мини-игра." class="station-note" />
+            <ui:VisualElement class="ticket-actions">
+                <ui:Button name="back" text="В кафе" class="ticket-button back" />
+                <ui:Button name="complete" text="Отметить готовым" class="ticket-button complete" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
