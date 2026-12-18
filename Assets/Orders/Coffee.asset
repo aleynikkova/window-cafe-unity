@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f451a37e64b50f69503d4439efc2c58, type: 3}
   m_Name: Coffee
   m_EditorClassIdentifier:
-  guest: Аня
+  guest: Настя
+  request: Можно, пожалуйста, капучино?
+  portrait: {fileID: 2800000, guid: 998056bdcfef49cc92cd1ff3cb65c7c8, type: 3}
   dish: Капучино
   category: Кофе
   station: Кофейная станция
   scenePath: Assets/Scenes/Coffee.unity
+  sadPortrait: {fileID: 2800000, guid: 7135c547a3474db5b76fe5e693bb90af, type: 3}
+  complaint: Я так ждала свой капучино… Больше сюда не приду.

@@ -14,7 +14,8 @@ namespace WindowCafe
         private int stage;
         private float amount;
         private float Goal => stage == 0 ? .50f : .76f;
-        private const float Margin = .10f;
+        public override int SecondsAllowed => 24 - 3 * CafeShift.Level;
+        private float Margin => .12f - .016f * CafeShift.Level;
         private const string Controls = "Зажми пробел или кнопку мыши. Отпусти, когда стрелка войдёт в зелёную зону.";
 
         protected override void SetUp()
@@ -38,7 +39,6 @@ namespace WindowCafe
             lever.useLimits = true;
             lever.limits = new JointAngleLimits2D { min = -35, max = 0 };
             lever.useMotor = true;
-            DriveLever(false);
             Plate("Носик", -1.7f, .95f, .38f, .45f, "#9d704d");
             cup = Food("cup", -1.7f, -.98f, 2.3f).gameObject.AddComponent<BoxCollider2D>();
             cup.size = new Vector2(.66f,.44f);
@@ -84,12 +84,18 @@ namespace WindowCafe
 
         private void Prepare(string message)
         {
+            CancelAction();
+            target.position = new Vector3(.6f + Goal * 4.5f, 0);
+            Hud.Message(message, Controls);
+        }
+
+        public override void CancelAction()
+        {
+            DriveLever(false);
             amount = 0;
             pouring = false;
             pour.enabled = false;
             needle.position = new Vector3(.6f, 0);
-            target.position = new Vector3(.6f + Goal * 4.5f, 0);
-            Hud.Message(message, Controls);
         }
 
         protected override void Tick()
@@ -98,13 +104,13 @@ namespace WindowCafe
                 pouring = Physics2D.Raycast(new Vector2(-1.7f,.80f), Vector2.down, 3f).collider == cup;
             DriveLever(pouring);
             if (!pouring) return;
-            amount = Mathf.Min(1, amount + Time.deltaTime * (stage == 0 ? .48f : .57f));
+            amount = Mathf.Min(1, amount + Time.deltaTime * ((stage == 0 ? .48f : .57f) + .09f * CafeShift.Level));
             needle.position = new Vector3(.6f + amount * 4.5f, 0);
             pour.enabled = true;
             if (amount < 1 && (Input.GetKey(KeyCode.Space) || Input.GetMouseButton(0))) return;
             if (Mathf.Abs(amount - Goal) > Margin)
             {
-                Prepare(amount < Goal ? "Слишком мало. Попробуй ещё раз" : "Перелив. Попробуй ещё раз");
+                Hud.Fail(amount < Goal ? "Слишком маленькая порция" : "Чашка переполнена");
                 return;
             }
             barista.Smile();
@@ -117,7 +123,7 @@ namespace WindowCafe
                 return;
             }
             pour.enabled = false;
-            Hud.Finish("Капучино для Ани готов");
+            Hud.Finish("Капучино для Насти готов");
         }
     }
 }

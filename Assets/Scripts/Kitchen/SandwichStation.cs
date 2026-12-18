@@ -5,6 +5,7 @@ namespace WindowCafe
 {
     public sealed class SandwichStation : KitchenStation
     {
+        public override int SecondsAllowed => 30 - 4 * CafeShift.Level;
         private static readonly string[] Recipe = { "bread", "cheese", "tomato", "bread" };
         private static readonly string[] Names = { "хлеб", "сыр", "томат", "хлеб" };
         private static readonly string[] Supply = { "bread", "leaf", "cheese", "tomato", "leaf" };
@@ -22,7 +23,7 @@ namespace WindowCafe
             collider.sharedMaterial = beltMaterial;
             collider.usedByEffector = true;
             var drive = belt.gameObject.AddComponent<SurfaceEffector2D>();
-            drive.speed = 2.45f;
+            drive.speed = 2.45f + .62f * CafeShift.Level;
             drive.forceScale = 1;
             drive.useContactForce = false;
             for (int i = -6; i <= 6; i++)
@@ -59,23 +60,35 @@ namespace WindowCafe
             nextSpawn -= Time.deltaTime;
             if (nextSpawn <= 0)
             {
-                nextSpawn = 1.18f;
+                nextSpawn = 1.18f - .09f * CafeShift.Level;
                 Spawn(-6.12f);
             }
-            for (int i=moving.Count-1;i>=0;i--)
+            for (int i = moving.Count - 1; i >= 0; i--)
             {
-                var p = moving[i].transform.position;
-                if (Mathf.Abs(p.x) > 7 || p.y < -3.4f) Remove(i);
+                var position = moving[i].transform.position;
+                if (Mathf.Abs(position.x) <= 7 && position.y >= -3.4f) continue;
+
+                bool missed = moving[i].name == Recipe[assembled];
+                Remove(i);
+                if (missed)
+                {
+                    Hud.Fail($"Пропущен {Names[assembled]}");
+                    return;
+                }
             }
             if (!ClickOnBoard()) return;
             Vector2 point = View.ScreenToWorldPoint(Input.mousePosition);
             var hit = Physics2D.OverlapPoint(point);
-            if (hit == null) return;
-            int index = moving.FindIndex(item => item.gameObject == hit.gameObject);
-            if (index < 0) return;
+            int index = hit == null ? -1 : moving.FindIndex(item => item.gameObject == hit.gameObject);
+            if (index < 0)
+            {
+                if (Mathf.Abs(point.x) <= 6.65f && point.y >= -1.76f && point.y <= .18f)
+                    Hud.Fail("Промах по ленте");
+                return;
+            }
             if (moving[index].name != Recipe[assembled])
             {
-                Hud.Message($"Сначала нужен {Names[assembled]}", "Сверься с рецептом над лентой и выбери нужный продукт.");
+                Hud.Fail($"Неверный ингредиент. Нужен {Names[assembled]}");
                 return;
             }
             Remove(index);
@@ -87,7 +100,7 @@ namespace WindowCafe
             }
             for (int i=moving.Count-1;i>=0;i--) Remove(i);
             Food("sandwich",0,-.24f,2.4f,6);
-            Hud.Finish("Сэндвич для Миши готов");
+            Hud.Finish("Сэндвич для Серёжи готов");
         }
 
         private void Remove(int index)

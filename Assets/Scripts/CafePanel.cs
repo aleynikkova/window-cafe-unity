@@ -25,6 +25,7 @@ namespace WindowCafe
             VisualElement root = document.rootVisualElement;
             root.AddToClassList("viewport");
             VisualElement canvas = root.Q("screen");
+            canvas.Q("lives").generateVisualContent += DrawLives;
             root.RegisterCallback<GeometryChangedEvent>(evt =>
             {
                 float scale = Mathf.Min(evt.newRect.width / Width, evt.newRect.height / Height);
@@ -33,6 +34,27 @@ namespace WindowCafe
 
             screen = canvas;
             return settings;
+        }
+
+        private static void DrawLives(MeshGenerationContext context)
+        {
+            var painter = context.painter2D;
+            painter.strokeColor = new Color32(149, 58, 46, 255);
+            painter.lineWidth = 1.5f;
+            for (int index = 0; index < CafeShift.MaxLives; index++)
+            {
+                float center = 15 + index * 30;
+                painter.fillColor = index < CafeShift.Lives
+                    ? new Color32(207, 72, 59, 255)
+                    : new Color32(255, 243, 218, 255);
+                painter.BeginPath();
+                painter.MoveTo(new Vector2(center, 22));
+                painter.BezierCurveTo(new Vector2(center - 23, 7), new Vector2(center - 6, -4), new Vector2(center, 6));
+                painter.BezierCurveTo(new Vector2(center + 6, -4), new Vector2(center + 23, 7), new Vector2(center, 22));
+                painter.ClosePath();
+                painter.Fill();
+                painter.Stroke();
+            }
         }
     }
 }

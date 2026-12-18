@@ -9,7 +9,8 @@ namespace WindowCafe
         protected StationScreen Hud { get; private set; }
         protected Camera View { get; private set; }
         protected Material SpriteMaterial => whiteRenderer.sharedMaterial;
-        protected bool Playing => !Hud.Ready && !Hud.Leaving;
+        public abstract int SecondsAllowed { get; }
+        protected bool Playing => Hud.CanPlay;
 
         private SpriteRenderer whiteRenderer;
         private readonly Dictionary<string, Sprite> sprites = new();
@@ -37,6 +38,7 @@ namespace WindowCafe
 
         protected abstract void SetUp();
         protected abstract void Tick();
+        public virtual void CancelAction() { }
 
         private void Update()
         {

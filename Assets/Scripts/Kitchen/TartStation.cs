@@ -4,7 +4,9 @@ namespace WindowCafe
 {
     public sealed class TartStation : KitchenStation
     {
-        private readonly float[] spots = { -.78f, .04f, .77f };
+        public override int SecondsAllowed => 40 - 4 * CafeShift.Level;
+        private int Required => 3 + CafeShift.Level;
+        private float Spot => Mathf.Lerp(-1.06f, 1.06f, (float)berries / (Required - 1));
         private Transform hand, upper, forearm;
         private SpriteRenderer held, marker;
         private Rigidbody2D falling;
@@ -39,11 +41,11 @@ namespace WindowCafe
             second.transform.localPosition = new Vector3(.93f,0);
 
             held = Food("berry",0,1,.62f,5);
-            marker = Plate("Место для ягоды",spots[0],-.94f,.76f,.09f,"#fff4c4",6);
+            marker = Plate("Место для ягоды",Spot,-.94f,.76f,.09f,"#fff4c4",6);
             Prompt();
         }
 
-        private void Prompt() => Hud.Message($"Укрась тарт   {berries} / 3", Controls);
+        private void Prompt() => Hud.Message($"Укрась тарт   {berries} / {Required}", Controls);
 
         private void Aim()
         {
@@ -76,24 +78,30 @@ namespace WindowCafe
             }
             bool hit = falling.IsTouching(tray);
             if (!hit && falling.position.y > -3.3f) return;
-            bool placed = hit && Mathf.Abs(falling.position.x - spots[berries]) <= .48f;
+            bool placed = hit && Mathf.Abs(falling.position.x - Spot) <= .48f;
+            if (!placed)
+            {
+                Hud.Fail(hit ? "Ягода упала мимо отметки" : "Ягода упала со стойки");
+                return;
+            }
+            CancelAction();
+            Food("berry", Spot, -.81f, Mathf.Min(.64f, 2.8f / Required), 6);
+            if (++berries == Required)
+            {
+                held.enabled = marker.enabled = false;
+                Hud.Finish("Ягодный тарт для Насти готов");
+                return;
+            }
+            marker.transform.position = new Vector3(Spot, -.94f);
+            Prompt();
+        }
+
+        public override void CancelAction()
+        {
+            if (falling == null) return;
             Destroy(falling.gameObject);
             falling = null;
             held.enabled = true;
-            if (!placed)
-            {
-                Hud.Message("Чуть мимо! Можно попробовать снова", Controls);
-                return;
-            }
-            Food("berry", spots[berries], -.81f, .64f, 6);
-            if (++berries == spots.Length)
-            {
-                held.enabled = marker.enabled = false;
-                Hud.Finish("Ягодный тарт для Леры готов");
-                return;
-            }
-            marker.transform.position = new Vector3(spots[berries], -.94f);
-            Prompt();
         }
 
         protected override void OnDestroy()

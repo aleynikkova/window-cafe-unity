@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f451a37e64b50f69503d4439efc2c58, type: 3}
   m_Name: Sandwich
   m_EditorClassIdentifier:
-  guest: Миша
+  guest: Серёжа
+  request: Я бы хотел сэндвич с сыром.
+  portrait: {fileID: 2800000, guid: 37a6721ae17d4b9cabd3fffdf7a76177, type: 3}
   dish: Сэндвич с сыром
   category: Сэндвичи
   station: Горячая кухня
   scenePath: Assets/Scenes/Sandwich.unity
+  sadPortrait: {fileID: 2800000, guid: a8abf50ec0f94c479a65a9d3e3986bab, type: 3}
+  complaint: Вот это обслуживание! В следующий раз пообедаю в другом месте.

@@ -2,10 +2,9 @@
     <Style src="Cafe.uss" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
         <ui:VisualElement class="work-head">
-            <ui:VisualElement>
-                <ui:Label name="station-order" class="order-category" />
-                <ui:Label name="station-name" class="work-title" />
-            </ui:VisualElement>
+            <ui:Label name="station-name" class="work-title" />
+            <ui:VisualElement name="lives" class="lives" />
+            <ui:Label name="clock" class="order-dish station-clock" />
             <ui:Button name="back" text="К стойке" class="ticket-button back" />
         </ui:VisualElement>
         <ui:VisualElement class="work-foot">
@@ -13,6 +12,7 @@
                 <ui:Label name="status" class="order-dish" />
                 <ui:Label name="instruction" class="order-guest" />
             </ui:VisualElement>
+            <ui:Label name="mistake" class="mistake" picking-mode="Ignore" />
             <ui:Button name="serve" text="Подать заказ" class="ticket-button complete" />
         </ui:VisualElement>
     </ui:VisualElement>
